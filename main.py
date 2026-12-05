@@ -53,8 +53,16 @@ def display_report(results):
 
     print("===============================")
 
-reading=read_logs("server.log")
-print(reading)
-result=analyse_logs(reading)
-print(result)
-report=display_report(result)
+def main():
+    reading=read_logs("server.log")
+    if reading is None:
+        return
+    if len(reading)==0:
+        print("Log file is empty")
+        return
+
+    result=analyse_logs(reading)
+    display_report(result)
+
+if __name__=="__main__":
+    main()
