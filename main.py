@@ -21,11 +21,11 @@ def analyse_logs(logs):
         return 0, 0, 0, 0, 0, 0, 0, 0, 0
 
     for line in logs:
-        if "INFO:" in line:
+        if "INFO " in line:
             info += 1
-        elif "WARNING:" in line:
+        elif "WARNING " in line:
             warning += 1
-        elif "ERROR:" in line:
+        elif "ERROR " in line:
             error += 1
         else:
             unknown += 1
@@ -53,6 +53,13 @@ def display_report(results):
 
     print("===============================")
 
+def detect_suspicious_logins(logs):
+    failed_attempts={}
+
+    for line in logs:
+        if "Failed login" in line:
+            print(line)
+
 def main():
     reading=read_logs("server.log")
     if reading is None:
@@ -60,6 +67,7 @@ def main():
     if len(reading)==0:
         print("Log file is empty")
         return
+    detect_suspicious_logins(reading)
 
     result=analyse_logs(reading)
     display_report(result)
